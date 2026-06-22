@@ -23,10 +23,10 @@ public class PedidoDAO {
         Connection conn = null;
         try {
             conn = config.conexion_db.getConexion();
-            conn.setAutoCommit(false); // Transacción iniciada
+            conn.setAutoCommit(false);
 
             Long facturaIdGenerated = null;
-            String nroComp = "FAC-" + System.currentTimeMillis(); // Genera un nro único basado en el tiempo
+            String nroComp = "FAC-" + System.currentTimeMillis();
             try (PreparedStatement stmtFac = conn.prepareStatement(sqlFactura, Statement.RETURN_GENERATED_KEYS)) {
                 stmtFac.setString(1, nroComp);
                 stmtFac.setDate(2, Date.valueOf(pedido.getFecha()));
